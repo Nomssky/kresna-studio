@@ -19,8 +19,8 @@
       'nav.contact': 'Kontak',
       'nav.cta': 'Mulai proyek',
       'lang.aria': 'Pilih bahasa',
-      'lang.idAria': 'Ganti ke bahasa Indonesia',
-      'lang.enAria': 'Ganti ke bahasa Inggris',
+      'lang.idAria': 'ID: ganti ke bahasa Indonesia',
+      'lang.enAria': 'EN: switch to English',
       'menu.aria': 'Navigasi seluler',
       'menu.open': 'Buka menu',
       'menu.close': 'Tutup menu',
@@ -167,8 +167,8 @@
       'nav.contact': 'Contact',
       'nav.cta': 'Start a project',
       'lang.aria': 'Choose language',
-      'lang.idAria': 'Switch to Indonesian',
-      'lang.enAria': 'Switch to English',
+      'lang.idAria': 'ID: switch to Indonesian',
+      'lang.enAria': 'EN: switch to English',
       'menu.aria': 'Mobile navigation',
       'menu.open': 'Open menu',
       'menu.close': 'Close menu',
@@ -453,6 +453,12 @@
       setMenu(false, false);
     });
 
+    header.addEventListener('focusout', (event) => {
+      if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+      const next = event.relatedTarget;
+      if (!next || !header.contains(next)) setMenu(false, false);
+    });
+
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1080 && menuToggle.getAttribute('aria-expanded') === 'true') {
         setMenu(false, false);
@@ -521,6 +527,8 @@
     filterGroup = 'all';
     filterCat = 'all';
     applyFilters();
+    const allRegion = qs('[data-filter-group="all"]');
+    if (allRegion) allRegion.focus();
   }
 
   qsa('[data-reset-filters]').forEach((btn) => {
